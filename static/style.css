@@ -1,0 +1,15 @@
+:root{--accent:#2b6cb0;--muted:#666}
+body{font-family:Segoe UI, Arial, sans-serif;margin:0;color:#222}
+.site-header{background:#f7f9fc;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6eef8}
+.site-header h1{margin:0;font-size:18px}
+.site-header a{color:var(--accent);text-decoration:none}
+.container{max-width:900px;margin:24px auto;padding:0 16px}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.book-card{border:1px solid #e6eef8;padding:12px;border-radius:6px;background:#fff}
+.btn{display:inline-block;padding:8px 12px;background:var(--accent);color:white;border-radius:4px;text-decoration:none}
+form label{display:block;margin:8px 0}
+.flashes{list-style:none;padding:0}
+.flash{padding:8px;border-radius:4px;margin:8px 0}
+.flash.success{background:#e6ffed}
+.flash.danger{background:#ffe6e6}
+.site-footer{color:var(--muted);padding:16px;text-align:center;border-top:1px solid #eee}
