@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>My Account</h2>
+  <h3>Purchases</h3>
+  {% if purchases %}
+    <ul class="purchases">
+      {% for p, b in purchases %}
+        <li>
+          <strong>{{ b.title }}</strong> - ${{ '%.2f' % p.price }} ({{ p.purchased_at.strftime('%Y-%m-%d') }})
+          <a href="/download/{{ p.id }}">Download</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No purchases yet.</p>
+  {% endif %}
+{% endblock %}

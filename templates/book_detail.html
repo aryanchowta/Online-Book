@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ book.title }}</h2>
+  <p class="author">by {{ book.author or 'Unknown' }}</p>
+  <p class="price">Price: ${{ '%.2f' % book.price }}</p>
+  <p>{{ book.description }}</p>
+  {% if current_user.is_authenticated %}
+    <form method="post" action="/purchase/{{ book.id }}">
+      <button class="btn" type="submit">Buy eBook</button>
+    </form>
+  {% else %}
+    <p><a href="/login">Login</a> to purchase</p>
+  {% endif %}
+{% endblock %}
