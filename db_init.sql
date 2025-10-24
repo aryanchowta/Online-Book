@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS books (
   title VARCHAR(255) NOT NULL,
   author VARCHAR(255),
   description TEXT,
+  image_path VARCHAR(255) DEFAULT  NULL, 
   price DECIMAL(8,2) NOT NULL DEFAULT 0.00,
   file_path VARCHAR(1024),
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -31,5 +32,5 @@ CREATE TABLE IF NOT EXISTS purchases (
 );
 
 -- Sample data
-INSERT INTO books (title, author, description, price, file_path) VALUES
-('The Example Book', 'Alice Author', 'An example eBook used for testing and demo.', 9.99, 'sample_files/example_book.pdf');
+INSERT INTO books (title, author, description, image_path, price, file_path) VALUES
+('The Example Book', 'Alice Author', 'An example eBook used for testing and demo.', null, 9.99, 'sample_files/example_book.pdf');
