@@ -19,6 +19,7 @@ class Book(db.Model):
     title = db.Column(db.String(255), nullable=False)
     author = db.Column(db.String(255), nullable=True)
     description = db.Column(db.Text)
+    image_path = db.Column(db.String(255), nullable=True)
     price = db.Column(db.Numeric(8,2), nullable=False, default=0.0)
     file_path = db.Column(db.String(1024), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)

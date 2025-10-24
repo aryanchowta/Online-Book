@@ -1,14 +1,24 @@
 {% extends 'base.html' %}
+
 {% block content %}
-  <h2>{{ book.title }}</h2>
-  <p class="author">by {{ book.author or 'Unknown' }}</p>
-  <p class="price">Price: ${{ '%.2f' % book.price }}</p>
-  <p>{{ book.description }}</p>
-  {% if current_user.is_authenticated %}
-    <form method="post" action="/purchase/{{ book.id }}">
-      <button class="btn" type="submit">Buy eBook</button>
-    </form>
-  {% else %}
-    <p><a href="/login">Login</a> to purchase</p>
-  {% endif %}
+<div style="display:flex; gap:20px; align-items:flex-start;">
+    <div>
+        <img src="{{ request.url_root }}/static{{ book.image_path or 'images/logo.jpeg' }}"
+             alt="{{ request.url_root }}/static{{ book.image_path or 'images/logo.jpeg' }}" 
+             style="width:200px; height:300px; object-fit:cover; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+    </div>
+    <div>
+        <h2>{{ book.title }}</h2>
+        <p class="author">by {{ book.author or 'Unknown' }}</p>
+        <p class="price">Price: ${{ '%.2f' % book.price }}</p>
+        <p>{{ book.description }}</p>
+        {% if current_user.is_authenticated %}
+            <form method="post" action="/purchase/{{ book.id }}">
+                <button class="btn" type="submit">Buy eBook</button>
+            </form>
+        {% else %}
+            <p><a href="/login">Login</a> to purchase</p>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

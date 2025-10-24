@@ -1,15 +1,20 @@
 {% extends 'base.html' %}
+
 {% block content %}
-  <h2>Available eBooks</h2>
-  <div class="book-grid">
+<h2>Available eBooks</h2>
+<div class="book-grid">
     {% for book in books %}
-      <div class="book-card">
+    <div class="book-card">
+        <img src="{{ url_for('static', filename=book.image_path or 'images/logo.jpeg') }}"
+             alt="{{ book.title }}" 
+             class="book-img"
+             style="width:150px; height:200px; object-fit:cover; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
         <h3>{{ book.title }}</h3>
         <p class="author">by {{ book.author or 'Unknown' }}</p>
         <p class="price">${{ '%.2f' % book.price }}</p>
         <p>{{ book.description[:150] }}{% if book.description|length > 150 %}...{% endif %}</p>
         <a class="btn" href="/book/{{ book.id }}">Details</a>
-      </div>
+    </div>
     {% endfor %}
-  </div>
+</div>
 {% endblock %}
